@@ -3,7 +3,7 @@
   
   <PropertyGroup>
     <EmbedUntrackedSources>false</EmbedUntrackedSources>
-    <TargetFramework>net9.0-windows</TargetFramework>
+    <TargetFramework>net11.0-windows</TargetFramework>
     <Platforms>AnyCPU;x64</Platforms>
     <RuntimeIdentifiers>win-x64;win-x86</RuntimeIdentifiers>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
@@ -81,6 +81,10 @@
     <!-- CS3006 - CLS Compliance -->
     <!-- SYSLIB0003 - Code Access Security is not supported or honored by the runtime. -->
     <!-- SYSLIB0051 - Legacy serialization support APIs are obsolete -->
-    <NoWarn>$(NoWarn);CS0618;VSTHRD002;VSTHRD001;VSTHRD200;CS0649;CS3005;CS3001;CS3008;CS3002;CS3016;CS0169;CS3003;CS3009;CS3021;CS3015;CS0672;CS8105;CS3006;SYSLIB0003;SYSLIB0051</NoWarn>
+    <NoWarn>$(NoWarn);CS0618;VSTHRD002;VSTHRD001;VSTHRD200;CS0649;CS3005;CS3001;CS3008;CS3002;CS3016;CS0169;CS3003;CS3009;CS3021;CS3015;CS0672;CS8105;CS3006;SYSLIB0003;SYSLIB0051;SYSLIB0057;WFO1000;NU1510;WFDEV004</NoWarn>
+  </PropertyGroup>
+  <!-- .NET Core is always >= .NET 4.6.2 equivalent -->
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);TESTBUILD_NET_ATLEAST_462</DefineConstants>
   </PropertyGroup>
 </Project>
