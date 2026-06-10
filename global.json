@@ -1,6 +1,11 @@
 {
+  "sdk": {
+    "version": "11.0.100-preview.5.26263.112",
+    "allowPrerelease": true,
+    "rollForward": "latestFeature"
+  },
   "tools": {
-    "dotnet": "10.0.0-alpha.1.24414.6",
+    "dotnet": "11.0.100-preview.5.26263.112",
     "runtimes": {
       "dotnet": [
         "2.1.7",
