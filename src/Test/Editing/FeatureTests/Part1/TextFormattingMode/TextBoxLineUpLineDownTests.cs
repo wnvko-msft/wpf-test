@@ -251,7 +251,7 @@ namespace Test.Uis.TextEditing
             else
             {
 #if TESTBUILD_NET_ATLEAST_462
-                double pixelsPerDip = VisualTreeHelper.GetDpi(element).PixelsPerDip;
+                double pixelsPerDip = VisualTreeHelper.GetDpi(_element).PixelsPerDip;
                 object objHeight = ReflectionUtils.InvokeInstanceMethod((object)fontFamily, "GetLineSpacingForDisplayMode", new object[] { fontSize, pixelsPerDip });
 #else
                 object objHeight = ReflectionUtils.InvokeInstanceMethod((object)fontFamily, "GetLineSpacingForDisplayMode", new object[] { fontSize });
