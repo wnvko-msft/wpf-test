@@ -515,22 +515,22 @@ namespace Test.Uis.TextEditing
             result = base.DoReadCombination(values);
 
             // Filter out case with related bug for RichTextBox
-            if (TextEditableType.GetByName("RichTextBox") == _editableType)
+            if (TextEditableType.GetByName("RichTextBox") == EditableType)
             {
                 if (result)
                 {
-                    result = (_startPosition.DocumentPosition != _endPosition.DocumentPosition);
+                    result = (StartPosition.DocumentPosition != EndPosition.DocumentPosition);
                 }
 
-                result = result && _endPosition.DocumentPosition != DocumentPosition.StartOfDelimitedLine;
+                result = result && EndPosition.DocumentPosition != DocumentPosition.StartOfDelimitedLine;
 
-                result = result && _endPosition.DocumentPosition != DocumentPosition.StartOfWrappedLine;
-                result = result && _startPosition.DocumentPosition != DocumentPosition.StartOfWrappedLine;
+                result = result && EndPosition.DocumentPosition != DocumentPosition.StartOfWrappedLine;
+                result = result && StartPosition.DocumentPosition != DocumentPosition.StartOfWrappedLine;
 
-                result = result && _endPosition.DocumentPosition != DocumentPosition.EndOfWhitespace;
+                result = result && EndPosition.DocumentPosition != DocumentPosition.EndOfWhitespace;
 
-                result = result && _startPosition.DocumentPosition != DocumentPosition.EndOfDelimitedLine;
-                result = result && _endPosition.DocumentPosition != DocumentPosition.StartOfDelimitedLine;
+                result = result && StartPosition.DocumentPosition != DocumentPosition.EndOfDelimitedLine;
+                result = result && EndPosition.DocumentPosition != DocumentPosition.StartOfDelimitedLine;
             }
             return result;
         }
@@ -538,7 +538,7 @@ namespace Test.Uis.TextEditing
         /// <summary>Runs a combination for the test case.</summary>
         protected override void DoRunCombination()
         {
-            TestElement = _editableType.CreateInstance();
+            TestElement = EditableType.CreateInstance();
             _wrapper = new UIElementWrapper(TestElement);
             ((Control)(_wrapper.Element)).Background = Brushes.Lavender;
             // *** Important parameters ***
@@ -605,20 +605,20 @@ namespace Test.Uis.TextEditing
 
         private void PerformSelection()
         {
-            _start = _startPosition.FindAny(_wrapper);
+            _start = StartPosition.FindAny(_wrapper);
 
             if (_start == null)
             {
                 QueueDelegate(NextCombination);
                 return;
             }
-            if (_startToEnd)
+            if (StartToEnd)
             {
-                _end = _endPosition.FindAfter(_start);
+                _end = EndPosition.FindAfter(_start);
             }
             else
             {
-                _end = _endPosition.FindBefore(_start);
+                _end = EndPosition.FindBefore(_start);
             }
             if (_end == null)
             {
@@ -803,7 +803,7 @@ namespace Test.Uis.TextEditing
             // For case End point is EndOfWrappedLine then return result
             if (_start.CompareTo(_end) < 0)
             {
-                if (_endPosition.DocumentPosition == DocumentPosition.EndOfWrappedLine)
+                if (EndPosition.DocumentPosition == DocumentPosition.EndOfWrappedLine)
                 {
                     return result;
                 }
@@ -811,13 +811,13 @@ namespace Test.Uis.TextEditing
 
             if (_start.CompareTo(_end) > 0)
             {
-                if (_startPosition.DocumentPosition == DocumentPosition.EndOfWrappedLine)
+                if (StartPosition.DocumentPosition == DocumentPosition.EndOfWrappedLine)
                 {
                     return result;
                 }
             }
 
-            if (_endPosition.DocumentPosition == DocumentPosition.EndOfDocument)
+            if (EndPosition.DocumentPosition == DocumentPosition.EndOfDocument)
             {
                 return _wrapper.End;
             }
@@ -860,7 +860,7 @@ namespace Test.Uis.TextEditing
                 // If mouse select from right to left and
                 // If _start.Top > _end.Bottom then extend.
                 beforeRect = _start.GetCharacterRect(LogicalDirection.Backward);
-                if (_endPosition.DocumentPosition == DocumentPosition.EndOfWrappedLine)
+                if (EndPosition.DocumentPosition == DocumentPosition.EndOfWrappedLine)
                 {
                     afterRect = _end.GetCharacterRect(LogicalDirection.Backward);
                 }
@@ -917,16 +917,16 @@ namespace Test.Uis.TextEditing
         private TextPointer _end;
 
         //Whether to select from start to end or in the opposite direction.
-        private bool _startToEnd = false;
+        internal bool StartToEnd = false;
 
         //Position to start select operation from.
-        private DocumentPositionData _startPosition = null;
+        internal DocumentPositionData StartPosition = null;
 
         //Position to end select operation.
-        private DocumentPositionData _endPosition = null;
+        internal DocumentPositionData EndPosition = null;
 
         //Type of control to create.
-        private TextEditableType _editableType = null ;
+        internal TextEditableType EditableType = null ;
 
         #endregion Private fields.
     }

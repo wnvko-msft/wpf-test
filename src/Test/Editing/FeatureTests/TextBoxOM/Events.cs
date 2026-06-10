@@ -778,9 +778,9 @@ namespace Test.Uis.TextEditing
                                 KeyboardEditingTestValue.RightArrowShift
                                 );
 
-            if (_textChangeTextManipulationSwitch == TextChangeTextManipulationList.InterestingKeyboardInputs)
+            if (TextChangeTextManipulationSwitch == TextChangeTextManipulationList.InterestingKeyboardInputs)
             {
-                if (_textChangeKeyBoardDataSwitch == TextChangeKeyBoardDataList.NoTriggerKeyboardKeys)
+                if (TextChangeKeyBoardDataSwitch == TextChangeKeyBoardDataList.NoTriggerKeyboardKeys)
                 {
                     _pendingCount = _sampleKeyboardData.Length;
                 }
@@ -789,11 +789,11 @@ namespace Test.Uis.TextEditing
                     _pendingCount = _sampleKeyboardTriggerData.Length;
                 }
             }
-            else if (_textChangeTextManipulationSwitch == TextChangeTextManipulationList.SelectAndSetPropertyKB)
+            else if (TextChangeTextManipulationSwitch == TextChangeTextManipulationList.SelectAndSetPropertyKB)
             {
                 _pendingCount = _sampleKeyboardSelectionData.Length;
             }
-            else if (_textChangeTextManipulationSwitch == TextChangeTextManipulationList.SelectAndSetProperty)
+            else if (TextChangeTextManipulationSwitch == TextChangeTextManipulationList.SelectAndSetProperty)
             {
                 _pendingCount = _stringDataArray.Length;
             }
@@ -808,10 +808,10 @@ namespace Test.Uis.TextEditing
         {
             if (_pendingCount > 0)
             {
-                switch (_textChangeTextManipulationSwitch)
+                switch (TextChangeTextManipulationSwitch)
                 {
                     case TextChangeTextManipulationList.InterestingKeyboardInputs:
-                        switch (_textChangeKeyBoardDataSwitch)
+                        switch (TextChangeKeyBoardDataSwitch)
                         {
                             case TextChangeKeyBoardDataList.NoTriggerKeyboardKeys:
                                 _sampleKeyboardData[_pendingCount-1].PerformAction(_textControlWrapper, QueueAction);
@@ -951,9 +951,9 @@ namespace Test.Uis.TextEditing
         /// <summary> verifies the trigger count </summary>
         private void CheckAfterInput()
         {
-            if (_textChangeTextManipulationSwitch == TextChangeTextManipulationList.InterestingKeyboardInputs)
+            if (TextChangeTextManipulationSwitch == TextChangeTextManipulationList.InterestingKeyboardInputs)
             {
-                if (_textChangeKeyBoardDataSwitch == TextChangeKeyBoardDataList.NoTriggerKeyboardKeys)
+                if (TextChangeKeyBoardDataSwitch == TextChangeKeyBoardDataList.NoTriggerKeyboardKeys)
                 {
                     if (_element is RichTextBox)
                     {
@@ -983,7 +983,7 @@ namespace Test.Uis.TextEditing
                     "TriggerKeyboardKeys Actual Count[" + _fireCount + "]   " + "ExpectedCount[" + (_sampleKeyboardTriggerData.Length) + "]", true);
                 }
             }
-            else if (_textChangeTextManipulationSwitch == TextChangeTextManipulationList.SelectAndSetPropertyKB)
+            else if (TextChangeTextManipulationSwitch == TextChangeTextManipulationList.SelectAndSetPropertyKB)
             {
                 if (_element is PasswordBox)
                 {
@@ -996,7 +996,7 @@ namespace Test.Uis.TextEditing
                         "SelectAndSetPropertyKB Actual Count [" + _fireCount + "]   " + "ExpectedCount[" + _sampleKeyboardSelectionData.Length + "]", true);
                 }
             }
-            else if (_textChangeTextManipulationSwitch == TextChangeTextManipulationList.SelectAndSetProperty)
+            else if (TextChangeTextManipulationSwitch == TextChangeTextManipulationList.SelectAndSetProperty)
             {
                 Verifier.Verify(_fireCount == (_stringDataArray.Length),
                     "SelectAndSetProperty Actual Count [" + _fireCount + "]   " + "ExpectedCount[" + (_stringDataArray.Length)+ "]", true);
@@ -1009,8 +1009,8 @@ namespace Test.Uis.TextEditing
         #region Private Data.
 
         private int _pendingCount;
-        private TextChangeTextManipulationList _textChangeTextManipulationSwitch=0;
-        private TextChangeKeyBoardDataList _textChangeKeyBoardDataSwitch=0;
+        internal TextChangeTextManipulationList TextChangeTextManipulationSwitch=0;
+        internal TextChangeKeyBoardDataList TextChangeKeyBoardDataSwitch=0;
         private KeyboardEditingData[] _sampleKeyboardData;
         private KeyboardEditingData[] _sampleKeyboardTriggerData;
         private KeyboardEditingData[] _sampleKeyboardSelectionData;

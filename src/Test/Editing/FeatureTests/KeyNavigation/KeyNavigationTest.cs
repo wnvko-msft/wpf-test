@@ -510,7 +510,7 @@ namespace Test.Uis.TextEditing
         protected override void DoRunCombination()
         {
             //Create control
-            _wrapper = new UIElementWrapper(_editableType.CreateInstance());
+            _wrapper = new UIElementWrapper(EditableType.CreateInstance());
 
             TestElement = (FrameworkElement)_wrapper.Element;
 
@@ -534,7 +534,7 @@ namespace Test.Uis.TextEditing
         private void PerformSelection()
         {
             //Set content and perfrom selection
-            KeyboardInput.TypeString("a{Enter 2}def^{HOME}{Right " + _selectionStartIndex + "}+{RIGHT " + _selectionLength + "}");
+            KeyboardInput.TypeString("a{Enter 2}def^{HOME}{Right " + SelectionStartIndex + "}+{RIGHT " + SelectionLength + "}");
 
             QueueDelegate(PerformNavigation);
 
@@ -543,16 +543,16 @@ namespace Test.Uis.TextEditing
         private void PerformNavigation()
         {
             //Capture the initial state
-            _editingState = _keyboardData.CaptureBeforeEditing(_wrapper);
+            _editingState = KeyboardData.CaptureBeforeEditing(_wrapper);
 
             //Perfrom keyboard action
-            _keyboardData.PerformAction(_wrapper, VerifyNavigation, false);
+            KeyboardData.PerformAction(_wrapper, VerifyNavigation, false);
         }
 
         private void VerifyNavigation()
         {
             //do verification.
-            _keyboardData.VerifyEditing(_editingState);
+            KeyboardData.VerifyEditing(_editingState);
             QueueDelegate(NextCombination);
         }
 
@@ -563,10 +563,10 @@ namespace Test.Uis.TextEditing
         private KeyboardEditingState _editingState;
         private UIElementWrapper _wrapper;
 
-        private int _selectionStartIndex=0;
-        private int _selectionLength=0;
-        private KeyboardEditingData _keyboardData=null;
-        private TextEditableType _editableType=null;
+        internal int SelectionStartIndex=0;
+        internal int SelectionLength=0;
+        internal KeyboardEditingData KeyboardData=null;
+        internal TextEditableType EditableType=null;
 
         #endregion Private fields.
     }

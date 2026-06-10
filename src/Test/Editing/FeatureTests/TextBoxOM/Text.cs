@@ -285,10 +285,10 @@ namespace Test.Uis.TextEditing
 
         private void AppendTextTest()
         {            
-            _textBox.AppendText(_sampleText);
-            Verifier.Verify(_textBox.Text == _textBeforeAction + _sampleText,
+            _textBox.AppendText(SampleText);
+            Verifier.Verify(_textBox.Text == _textBeforeAction + SampleText,
                 "Verifying contents after AppendText()", false);
-            if ((_sampleText == null) || (_sampleText == string.Empty))
+            if ((SampleText == null) || (SampleText == string.Empty))
             {
                 Verifier.Verify(_isEventFired==0, "Verifying that TextChanged event didnt fire when append string is null or empty", false);
             }
@@ -319,14 +319,14 @@ namespace Test.Uis.TextEditing
 
         private void TextTest()
         {            
-            _textBox.Text=_sampleText;
-            if (_sampleText == null)
+            _textBox.Text=SampleText;
+            if (SampleText == null)
             {
-                _sampleText = string.Empty; //assigning empty string to _sampleText before using it to verification.
+                SampleText = string.Empty; //assigning empty string to SampleText before using it to verification.
             }
-            Verifier.Verify(_textBox.Text == _sampleText,
+            Verifier.Verify(_textBox.Text == SampleText,
                 "Verifying contents after setting Text", false);
-            if (_textBeforeAction == _sampleText)
+            if (_textBeforeAction == SampleText)
             {
                 Verifier.Verify(_isEventFired==0, "Verifying that TextChanged event didnt fire when setting Text with same contents", false);
             }
@@ -353,9 +353,9 @@ namespace Test.Uis.TextEditing
             if (_engine.Next(values))
             {
                 _selectionData = (TextSelectionData)values["TextSelection"];
-                _sampleText = (string)values["TextToAppend"];
+                SampleText = (string)values["TextToAppend"];
                 _testAction = (string)values["TestAction"];
-                Log("Testing [" + _testAction + "] with selection [" + _selectionData + "] with sample text [" + _sampleText + "]");                
+                Log("Testing [" + _testAction + "] with selection [" + _selectionData + "] with sample text [" + SampleText + "]");
                 return true;
             }
             else
@@ -391,7 +391,7 @@ namespace Test.Uis.TextEditing
         private UIElementWrapper _wrapper;
 
         private TextSelectionData _selectionData;
-        private string _sampleText;
+        internal string SampleText;
         private string _testAction;
 
         private string _textBeforeAction;

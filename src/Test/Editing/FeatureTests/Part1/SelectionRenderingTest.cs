@@ -56,7 +56,7 @@ namespace Microsoft.Test.Editing
             if (_control is TextBoxBase || _control is PasswordBox)
             {
                 _wrapper = new UIElementWrapper(_control);
-                _wrapper.Text = _testContent;
+                _wrapper.Text = testContent;
             }
             else
             {
@@ -78,11 +78,11 @@ namespace Microsoft.Test.Editing
             _testSelectionBrush = GetTestSelectionBrush();
             _rectangle.Fill = _testSelectionBrush;
             // Set the value on the test control when not testing for default value.
-            if (_testSelectionBrushColorValue != "Default")
+            if (testSelectionBrushColorValue != "Default")
             {
                 if (_control is TextBoxBase)
                 {
-                    if (_useDependencyPropertyGetSetMethods)
+                    if (useDependencyPropertyGetSetMethods)
                     {
                         ((TextBoxBase)_control).SetValue(TextBoxBase.SelectionBrushProperty, _testSelectionBrush);
                     }
@@ -93,7 +93,7 @@ namespace Microsoft.Test.Editing
                 }
                 else if (_control is PasswordBox)
                 {
-                    if (_useDependencyPropertyGetSetMethods)
+                    if (useDependencyPropertyGetSetMethods)
                     {
                         ((PasswordBox)_control).SetValue(TextBoxBase.SelectionBrushProperty, _testSelectionBrush);
                     }
@@ -104,7 +104,7 @@ namespace Microsoft.Test.Editing
                 }
                 else if (_control is FlowDocumentReader)
                 {
-                    if (_useDependencyPropertyGetSetMethods)
+                    if (useDependencyPropertyGetSetMethods)
                     {
                         ((FlowDocumentReader)_control).SetValue(FlowDocumentReader.SelectionBrushProperty, _testSelectionBrush);
                     }
@@ -115,7 +115,7 @@ namespace Microsoft.Test.Editing
                 }
                 else if (_control is FlowDocumentPageViewer)
                 {
-                    if (_useDependencyPropertyGetSetMethods)
+                    if (useDependencyPropertyGetSetMethods)
                     {
                         ((FlowDocumentPageViewer)_control).SetValue(FlowDocumentPageViewer.SelectionBrushProperty, _testSelectionBrush);
                     }
@@ -126,7 +126,7 @@ namespace Microsoft.Test.Editing
                 }
                 else if (_control is FlowDocumentScrollViewer)
                 {
-                    if (_useDependencyPropertyGetSetMethods)
+                    if (useDependencyPropertyGetSetMethods)
                     {
                         ((FlowDocumentScrollViewer)_control).SetValue(FlowDocumentScrollViewer.SelectionBrushProperty, _testSelectionBrush);
                     }
@@ -138,7 +138,7 @@ namespace Microsoft.Test.Editing
             }
 
             // We only use this when it's set from the test combinations
-            if (!string.IsNullOrEmpty(_testSelectionTextBrushColorValue))
+            if (!string.IsNullOrEmpty(testSelectionTextBrushColorValue))
             {
                 // Set SelectionTextBrush
                 _testSelectionTextBrush = GetTestSelectionTextBrush();
@@ -146,11 +146,11 @@ namespace Microsoft.Test.Editing
                 _selectedTextRectangle.Fill = _testSelectionTextBrush;
 
                 // Set the value on the test control when not testing for default value.
-                if (_testSelectionTextBrushColorValue != "Default")
+                if (testSelectionTextBrushColorValue != "Default")
                 {
                     if (_control is TextBoxBase)
                     {
-                        if (_useDependencyPropertyGetSetMethods)
+                        if (useDependencyPropertyGetSetMethods)
                         {
                             ((TextBoxBase)_control).SetValue(TextBoxBase.SelectionTextBrushProperty, _testSelectionTextBrush);
                         }
@@ -161,7 +161,7 @@ namespace Microsoft.Test.Editing
                     }
                     else if (_control is PasswordBox)
                     {
-                        if (_useDependencyPropertyGetSetMethods)
+                        if (useDependencyPropertyGetSetMethods)
                         {
                             ((PasswordBox)_control).SetValue(TextBoxBase.SelectionTextBrushProperty, _testSelectionTextBrush);
                         }
@@ -177,11 +177,11 @@ namespace Microsoft.Test.Editing
             _testSelectionOpacity = GetTestSelectionOpacity(_control);
             _rectangle.Opacity = _testSelectionOpacity;
             // Set the value on the test control when not testing for default value.
-            if (_testSelectionOpacityValue != "Default")
+            if (testSelectionOpacityValue != "Default")
             {
                 if (_control is TextBoxBase)
                 {
-                    if (_useDependencyPropertyGetSetMethods)
+                    if (useDependencyPropertyGetSetMethods)
                     {
                         ((TextBoxBase)_control).SetValue(TextBoxBase.SelectionOpacityProperty, _testSelectionOpacity);
                     }
@@ -192,7 +192,7 @@ namespace Microsoft.Test.Editing
                 }
                 else if (_control is PasswordBox)
                 {
-                    if (_useDependencyPropertyGetSetMethods)
+                    if (useDependencyPropertyGetSetMethods)
                     {
                         ((PasswordBox)_control).SetValue(TextBoxBase.SelectionOpacityProperty, _testSelectionOpacity);
                     }
@@ -203,7 +203,7 @@ namespace Microsoft.Test.Editing
                 }
                 else if (_control is FlowDocumentReader)
                 {
-                    if (_useDependencyPropertyGetSetMethods)
+                    if (useDependencyPropertyGetSetMethods)
                     {
                         ((FlowDocumentReader)_control).SetValue(FlowDocumentReader.SelectionOpacityProperty, _testSelectionOpacity);
                     }
@@ -214,7 +214,7 @@ namespace Microsoft.Test.Editing
                 }
                 else if (_control is FlowDocumentPageViewer)
                 {
-                    if (_useDependencyPropertyGetSetMethods)
+                    if (useDependencyPropertyGetSetMethods)
                     {
                         ((FlowDocumentPageViewer)_control).SetValue(FlowDocumentPageViewer.SelectionOpacityProperty, _testSelectionOpacity);
                     }
@@ -225,7 +225,7 @@ namespace Microsoft.Test.Editing
                 }
                 else if (_control is FlowDocumentScrollViewer)
                 {
-                    if (_useDependencyPropertyGetSetMethods)
+                    if (useDependencyPropertyGetSetMethods)
                     {
                         ((FlowDocumentScrollViewer)_control).SetValue(FlowDocumentScrollViewer.SelectionOpacityProperty, _testSelectionOpacity);
                     }
@@ -274,7 +274,7 @@ namespace Microsoft.Test.Editing
             Media.Brush currentSelectionBrush = null;
             if (_control is TextBoxBase)
             {
-                if (_useDependencyPropertyGetSetMethods)
+                if (useDependencyPropertyGetSetMethods)
                 {
                     currentSelectionBrush = (Media.Brush)((TextBoxBase)_control).GetValue(TextBoxBase.SelectionBrushProperty);
                 }
@@ -285,7 +285,7 @@ namespace Microsoft.Test.Editing
             }
             else if (_control is PasswordBox)
             {
-                if (_useDependencyPropertyGetSetMethods)
+                if (useDependencyPropertyGetSetMethods)
                 {
                     currentSelectionBrush = (Media.Brush)((PasswordBox)_control).GetValue(TextBoxBase.SelectionBrushProperty);
                 }
@@ -296,7 +296,7 @@ namespace Microsoft.Test.Editing
             }
             else if (_control is FlowDocumentReader)
             {
-                if (_useDependencyPropertyGetSetMethods)
+                if (useDependencyPropertyGetSetMethods)
                 {
                     currentSelectionBrush = (Media.Brush)((FlowDocumentReader)_control).GetValue(FlowDocumentReader.SelectionBrushProperty);
                 }
@@ -307,7 +307,7 @@ namespace Microsoft.Test.Editing
             }
             else if (_control is FlowDocumentPageViewer)
             {
-                if (_useDependencyPropertyGetSetMethods)
+                if (useDependencyPropertyGetSetMethods)
                 {
                     currentSelectionBrush = (Media.Brush)((FlowDocumentPageViewer)_control).GetValue(FlowDocumentPageViewer.SelectionBrushProperty);
                 }
@@ -318,7 +318,7 @@ namespace Microsoft.Test.Editing
             }
             else if (_control is FlowDocumentScrollViewer)
             {
-                if (_useDependencyPropertyGetSetMethods)
+                if (useDependencyPropertyGetSetMethods)
                 {
                     currentSelectionBrush = (Media.Brush)((FlowDocumentScrollViewer)_control).GetValue(FlowDocumentScrollViewer.SelectionBrushProperty);
                 }
@@ -346,7 +346,7 @@ namespace Microsoft.Test.Editing
             double currentSelectionOpacity = -1;
             if (_control is TextBoxBase)
             {
-                if (_useDependencyPropertyGetSetMethods)
+                if (useDependencyPropertyGetSetMethods)
                 {
                     currentSelectionOpacity = (double)((TextBoxBase)_control).GetValue(TextBoxBase.SelectionOpacityProperty);
                 }
@@ -357,7 +357,7 @@ namespace Microsoft.Test.Editing
             }
             else if (_control is PasswordBox)
             {
-                if (_useDependencyPropertyGetSetMethods)
+                if (useDependencyPropertyGetSetMethods)
                 {
                     currentSelectionOpacity = (double)((PasswordBox)_control).GetValue(TextBoxBase.SelectionOpacityProperty);
                 }
@@ -368,7 +368,7 @@ namespace Microsoft.Test.Editing
             }
             else if (_control is FlowDocumentReader)
             {
-                if (_useDependencyPropertyGetSetMethods)
+                if (useDependencyPropertyGetSetMethods)
                 {
                     currentSelectionOpacity = (double)((FlowDocumentReader)_control).GetValue(FlowDocumentReader.SelectionOpacityProperty);
                 }
@@ -379,7 +379,7 @@ namespace Microsoft.Test.Editing
             }
             else if (_control is FlowDocumentPageViewer)
             {
-                if (_useDependencyPropertyGetSetMethods)
+                if (useDependencyPropertyGetSetMethods)
                 {
                     currentSelectionOpacity = (double)((FlowDocumentPageViewer)_control).GetValue(FlowDocumentPageViewer.SelectionOpacityProperty);
                 }
@@ -390,7 +390,7 @@ namespace Microsoft.Test.Editing
             }
             else if (_control is FlowDocumentScrollViewer)
             {
-                if (_useDependencyPropertyGetSetMethods)
+                if (useDependencyPropertyGetSetMethods)
                 {
                     currentSelectionOpacity = (double)((FlowDocumentScrollViewer)_control).GetValue(FlowDocumentScrollViewer.SelectionOpacityProperty);
                 }
@@ -492,7 +492,7 @@ namespace Microsoft.Test.Editing
 
             // The default value of the opacity should allow for other colors unless adorner is off
             // and the control is a TextBox or PasswordBox.
-            bool isDefaultOpacityUsed = _testSelectionOpacityValue == "Default";
+            bool isDefaultOpacityUsed = testSelectionOpacityValue == "Default";
 
             bool isControlTextOrPasswordBox = control is PasswordBox || control is TextBox;
 
@@ -628,7 +628,7 @@ namespace Microsoft.Test.Editing
 
         private Media.SolidColorBrush GetTestSelectionBrush()
         {
-            switch (_testSelectionBrushColorValue)
+            switch (testSelectionBrushColorValue)
             {
                 case "Default":                    
                     return (Media.SolidColorBrush)TextBoxBase.SelectionBrushProperty.DefaultMetadata.DefaultValue;                    
@@ -639,13 +639,13 @@ namespace Microsoft.Test.Editing
                 case "AlphaRed":
                     return new Media.SolidColorBrush(Media.Color.FromArgb(128, 255, 0, 0));                    
                 default:
-                    throw new ApplicationException("Invalid value for testSelectionBrushColorValue [" + _testSelectionBrushColorValue + "]");                    
+                    throw new ApplicationException("Invalid value for testSelectionBrushColorValue [" + testSelectionBrushColorValue + "]");
             }
         }
 
         private Media.SolidColorBrush GetTestSelectionTextBrush()
         {
-            switch (_testSelectionTextBrushColorValue)
+            switch (testSelectionTextBrushColorValue)
             {
                 case "Default":
                     return (Media.SolidColorBrush)TextBoxBase.SelectionTextBrushProperty.DefaultMetadata.DefaultValue;
@@ -656,13 +656,13 @@ namespace Microsoft.Test.Editing
                 case "Green":
                     return Media.Brushes.Green;
                 default:
-                    throw new ApplicationException("Invalid value for testSelectionBrushColorValue [" + _testSelectionBrushColorValue + "]");
+                    throw new ApplicationException("Invalid value for testSelectionBrushColorValue [" + testSelectionBrushColorValue + "]");
             }
         }
 
         private double GetTestSelectionOpacity(Control c)
         {
-            switch (_testSelectionOpacityValue)
+            switch (testSelectionOpacityValue)
             {
                 case "Default":
                     // Regression_Bug76
@@ -676,33 +676,33 @@ namespace Microsoft.Test.Editing
                 case "1":
                     return 1;                    
                 default:
-                    throw new ApplicationException("Invalid value for testSelectionOpacityValue [" + _testSelectionOpacityValue + "]");                    
+                    throw new ApplicationException("Invalid value for testSelectionOpacityValue [" + testSelectionOpacityValue + "]");
             }
         }
 
         private void CreateTestControlByType()
         {
-            if (_testControlType == typeof(TextBox))
+            if (testControlType == typeof(TextBox))
             {
                 _control = new TextBox();
             }
-            else if (_testControlType == typeof(RichTextBox))
+            else if (testControlType == typeof(RichTextBox))
             {
                 _control = new RichTextBox();
             }
-            else if (_testControlType == typeof(PasswordBox))
+            else if (testControlType == typeof(PasswordBox))
             {
                 _control = new PasswordBox();
             }
-            else if (_testControlType == typeof(FlowDocumentReader))
+            else if (testControlType == typeof(FlowDocumentReader))
             {
                 _control = new FlowDocumentReader();
             }
-            else if (_testControlType == typeof(FlowDocumentPageViewer))
+            else if (testControlType == typeof(FlowDocumentPageViewer))
             {
                 _control = new FlowDocumentPageViewer();
             }
-            else if (_testControlType == typeof(FlowDocumentScrollViewer))
+            else if (testControlType == typeof(FlowDocumentScrollViewer))
             {
                 _control = new FlowDocumentScrollViewer();
             }
@@ -710,7 +710,7 @@ namespace Microsoft.Test.Editing
 
         private void SetFlowDocumentViewerControlText()
         {            
-            FlowDocument flowDoc = new FlowDocument(new Paragraph(new Run(_testContent)));
+            FlowDocument flowDoc = new FlowDocument(new Paragraph(new Run(testContent)));
             flowDoc.FontSize = 24;
             
             if (_control is FlowDocumentReader)
@@ -748,12 +748,12 @@ namespace Microsoft.Test.Editing
         #region Private fields
 
         // Combinatorial engine variables; set to default values                
-        private Type _testControlType = null;
-        private bool _useDependencyPropertyGetSetMethods = false;
-        private string _testSelectionBrushColorValue = string.Empty;
-        private string _testSelectionTextBrushColorValue = string.Empty;
-        private string _testSelectionOpacityValue = string.Empty;
-        private string _testContent = string.Empty;              
+        internal Type testControlType = null;
+        internal bool useDependencyPropertyGetSetMethods = false;
+        internal string testSelectionBrushColorValue = string.Empty;
+        internal string testSelectionTextBrushColorValue = string.Empty;
+        internal string testSelectionOpacityValue = string.Empty;
+        internal string testContent = string.Empty;
 
         private Control _control = null;
         private UIElementWrapper _wrapper = null;

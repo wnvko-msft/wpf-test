@@ -64,11 +64,11 @@ namespace Test.Uis.TextEditing
         protected override bool DoReadCombination(Hashtable values)
         {
             bool result = base.DoReadCombination(values);
-            if (_editableType == TextEditableType.GetByName("PasswordBox"))
+            if (EditableType == TextEditableType.GetByName("PasswordBox"))
                 return false;
             //RichTextBox doesnt have TextWrapping property. It always wraps. Hence 
             //we only test for Wrap==true
-            if ((_editableType == TextEditableType.GetByName("RichTextBox")) && (!_wrapText))
+            if ((EditableType == TextEditableType.GetByName("RichTextBox")) && (!WrapText))
                 return false;
             return true;
         }
@@ -76,7 +76,7 @@ namespace Test.Uis.TextEditing
         /// <summary>initialization of the run</summary>
         protected override void DoRunCombination()
         {
-            element = _editableType.CreateInstance();
+            element = EditableType.CreateInstance();
 
             if (element is PasswordBox)
             {
@@ -94,17 +94,17 @@ namespace Test.Uis.TextEditing
                 element.Width = 200;
                 ((TextBoxBase)element).FontFamily = new System.Windows.Media.FontFamily("Tahoma");
                 ((TextBoxBase)element).FontSize = 11;
-                switch (_textFormattingMode)
+                switch (textFormattingMode)
                 {
                     case "Ideal": TextOptions.SetTextFormattingMode(element, TextFormattingMode.Ideal);
                         break;
                     case "Display": TextOptions.SetTextFormattingMode(element, TextFormattingMode.Display);
                         break;
                 }
-                _controlWrapper.Wrap = _wrapText ? true : false;
+                _controlWrapper.Wrap = WrapText ? true : false;
                 ((TextBoxBase)element).AcceptsReturn = _acceptsReturn ? true : false;
 
-                if (_largeMultiLineContent)
+                if (LargeMultiLineContent)
                 {
                     string str = "";
                     for (int i = 0; i < 40; i++)
@@ -113,7 +113,7 @@ namespace Test.Uis.TextEditing
                     }
                     _controlWrapper.Text = str;
                 }
-                else if (_largeMultiLineContent == false)
+                else if (LargeMultiLineContent == false)
                 {
                     _controlWrapper.Text = "0>Sample data :)Sample data :)S a m p l e data";
                 }
@@ -148,11 +148,11 @@ namespace Test.Uis.TextEditing
                 ((TextBoxBase)element).Padding = new Thickness(0);
                 ((TextBoxBase)element).Margin = new Thickness(0);
             }
-            if (_largeMultiLineContent)
+            if (LargeMultiLineContent)
             {
                 QueueDelegate(InitializeVerticalLineOffsetValue);
             }
-            else if ((_controlWrapper.Wrap == false) && (_largeMultiLineContent == false))
+            else if ((_controlWrapper.Wrap == false) && (LargeMultiLineContent == false))
             {
                 KeyboardInput.TypeString("^{HOME}");
                 QueueDelegate(InitializeHorizontalLineOffsetValue);
@@ -167,7 +167,7 @@ namespace Test.Uis.TextEditing
         /// <summary>Program controller</summary>
         public void ExecuteScrollAction()
         {
-            switch (_functionSwitch)
+            switch (FunctionSwitch)
             {
                 case FunctionName.LineDown:
                     {
@@ -274,7 +274,7 @@ namespace Test.Uis.TextEditing
             _finalImage = BitmapCapture.CreateBitmapFromElement(element);
 
             _finalNumber = _controlWrapper.GetIndexOfFirstStringInWindow(_yvalForFirstString, out _yvalForFirstString);
-            if (_largeMultiLineContent)
+            if (LargeMultiLineContent)
             {
                 Verifier.Verify(ComparisonOperationUtils.AreBitmapsEqual(_initialImage, _finalImage, out _differenceImage) == false, "Images are same. They should be diff because of 2 LineDown calls", false);
                 Verifier.Verify((int)(((TextBoxBase)element).VerticalOffset) == (_verticalLineOffset), "Vertical Offset is NOT == the number of LineDown invocations Expected [" +
@@ -335,7 +335,7 @@ namespace Test.Uis.TextEditing
             //Line moves down from the top. So we need to find the first string. so use default Y value
             _finalImage = BitmapCapture.CreateBitmapFromElement(element);
             _finalNumber = _controlWrapper.GetIndexOfFirstStringInWindow(0, out _yvalForFirstString);
-            if (_largeMultiLineContent)
+            if (LargeMultiLineContent)
             {
                 Verifier.Verify(ComparisonOperationUtils.AreBitmapsEqual(_initialImage, _finalImage, out _differenceImage) == false, "Images are same. They should be diff because of 2 LineUp calls", false);
 
@@ -553,18 +553,18 @@ namespace Test.Uis.TextEditing
 
 #region private data.
 
-        private TextEditableType _editableType = null;
+        internal TextEditableType EditableType = null;
         private UIElementWrapper _controlWrapper;
         private bool _acceptsReturn = false;
-        private bool _largeMultiLineContent = false;
-        private bool _wrapText = false;
+        internal bool LargeMultiLineContent = false;
+        internal bool WrapText = false;
         private bool _scrollVisible = true;
         private double _verticalOffset;
-        private string _textFormattingMode = string.Empty;
+        internal string textFormattingMode = string.Empty;
         private System.Drawing.Bitmap _initialImage,_finalImage,_differenceImage;
 
         private double _yvalForFirstString;
-        private FunctionName _functionSwitch = 0;
+        internal FunctionName FunctionSwitch = 0;
 
         private int _initialNumber;
         private int _finalNumber;

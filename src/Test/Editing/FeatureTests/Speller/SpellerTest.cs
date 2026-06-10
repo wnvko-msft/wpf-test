@@ -1448,20 +1448,20 @@ namespace Test.Uis.TextEditing
         protected override bool DoReadCombination(Hashtable values)
         {
             bool result = base.DoReadCombination(values);
-            return result = result && !_editableType.IsPassword;
+            return result = result && !EditableType.IsPassword;
         }
 
         /// <summary>Runs a specific combination.</summary>
         protected override void DoRunCombination()
         {
-            _wrapper = new UIElementWrapper(_editableType.CreateInstance());
+            _wrapper = new UIElementWrapper(EditableType.CreateInstance());
             TestElement = (FrameworkElement)_wrapper.Element;
             ((TextBoxBase)_wrapper.Element).FontSize = 20;
 
             CultureInfo currentCultureInfo;
             currentCultureInfo = CultureInfo.CurrentCulture;
             XmlLanguage language = System.Windows.Markup.XmlLanguage.GetLanguage(currentCultureInfo.IetfLanguageTag);
-            SetText(s_content + _stringContent, language);
+            SetText(s_content + StringContent, language);
 
             if (SpellerTest.IsCurrentCultureSupported)
                 QueueDelegate(TestBugRegression_Bug809);
@@ -1560,8 +1560,8 @@ namespace Test.Uis.TextEditing
 
         #region private field
         private UIElementWrapper _wrapper;
-        private TextEditableType _editableType = null;
-        private string _stringContent = string.Empty;
+        internal TextEditableType EditableType = null;
+        internal string StringContent = string.Empty;
 
         private static string s_content = "Misspellword at beginning of content. Character 255";
         /// <summary>String content to be tested</summary>

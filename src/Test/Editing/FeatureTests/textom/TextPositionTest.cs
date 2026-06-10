@@ -754,7 +754,7 @@ namespace Test.Uis.TextEditing
             TestElement = s_wrapper.Element as FrameworkElement;
             XamlUtils.TextRange_SetXml(s_wrapper.TextRange, s_xaml);
 
-            TextPointer pointer = s_wrapper.Start.GetPositionAtOffset(_pointerOffset);
+            TextPointer pointer = s_wrapper.Start.GetPositionAtOffset(PointerOffset);
 
             //rememer initial Paragraph count
             _originalParagraphCount = ElementCount(s_wrapper.TextRange, typeof(System.Windows.Documents.Paragraph));
@@ -782,12 +782,12 @@ namespace Test.Uis.TextEditing
         {
             try
             {
-                TextPointer pointer = s_wrapper.Start.GetPositionAtOffset(_pointerOffset);
-                if (_APITest == "InsertParagraphBreak")
+                TextPointer pointer = s_wrapper.Start.GetPositionAtOffset(PointerOffset);
+                if (APITest == "InsertParagraphBreak")
                 {
                     pointer.InsertParagraphBreak();
                 }
-                else if (_APITest == "InsertLineBreak")
+                else if (APITest == "InsertLineBreak")
                 {
                     pointer.InsertLineBreak();
                 }
@@ -798,9 +798,9 @@ namespace Test.Uis.TextEditing
                 _exception = true; 
             }
 
-            if (_APITest == "InsertParagraphBreak")
+            if (APITest == "InsertParagraphBreak")
             {
-                if (_pointerOffset == 55)
+                if (PointerOffset == 55)
                 {
                     QueueDelegate(NextCombination);
                     return;
@@ -808,7 +808,7 @@ namespace Test.Uis.TextEditing
 
                 QueueDelegate(VerifyParagraphResult);
             }
-            else if (_APITest == "InsertLineBreak")
+            else if (APITest == "InsertLineBreak")
             {
                 QueueDelegate(VerifyLineBreakResult);
             }
@@ -902,10 +902,10 @@ namespace Test.Uis.TextEditing
         #region Private fields
 
         /// <summary>Pointer offset from start which is used to test InsertParagraphBreak and InsertLineBreak</summary>
-        private int _pointerOffset=0;
+        internal int PointerOffset=0;
 
         /// <summary>API (InsertParagraphBreak or InsertLineBreak being tested</summary>
-        private string _APITest=string.Empty;
+        internal string APITest=string.Empty;
 
         private static UIElementWrapper s_wrapper;
         private bool _exception;        

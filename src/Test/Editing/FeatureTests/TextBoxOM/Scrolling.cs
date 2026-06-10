@@ -1276,11 +1276,11 @@ namespace Test.Uis.TextEditing
         protected override bool DoReadCombination(Hashtable values)
         {
             bool result = base.DoReadCombination(values);
-            if (_editableType == TextEditableType.GetByName("PasswordBox"))
+            if (EditableType == TextEditableType.GetByName("PasswordBox"))
                 return false;
             //RichTextBox doesnt have TextWrapping property. It always wraps. Hence 
             //we only test for Wrap==true
-            if ((_editableType == TextEditableType.GetByName("RichTextBox")) && (!_wrapText))
+            if ((EditableType == TextEditableType.GetByName("RichTextBox")) && (!WrapText))
                 return false;
             return true;
         }
@@ -1288,7 +1288,7 @@ namespace Test.Uis.TextEditing
         /// <summary>initialization of the run</summary>
         protected override void DoRunCombination()
         {
-            _element = _editableType.CreateInstance();
+            _element = EditableType.CreateInstance();
 
             if (_element is PasswordBox)
             {
@@ -1307,10 +1307,10 @@ namespace Test.Uis.TextEditing
                 ((TextBoxBase)_element).FontFamily = new System.Windows.Media.FontFamily("Tahoma");
                 ((TextBoxBase)_element).FontSize = 11;
 
-                _controlWrapper.Wrap = _wrapText ? true : false;
+                _controlWrapper.Wrap = WrapText ? true : false;
                 ((TextBoxBase)_element).AcceptsReturn = _AcceptsReturn ? true : false;
 
-                if (_largeMultiLineContent)
+                if (LargeMultiLineContent)
                 {
                     string str = "";
                     for (int i = 0; i < 40; i++)
@@ -1319,7 +1319,7 @@ namespace Test.Uis.TextEditing
                     }
                     _controlWrapper.Text = str;
                 }
-                else if (_largeMultiLineContent == false)
+                else if (LargeMultiLineContent == false)
                 {
                     _controlWrapper.Text = "0>Sample data :)Sample data :)S a m p l e data";
                 }
@@ -1354,11 +1354,11 @@ namespace Test.Uis.TextEditing
                 ((TextBoxBase)_element).Padding = new Thickness(0);
                 ((TextBoxBase)_element).Margin = new Thickness(0);
             }
-            if (_largeMultiLineContent)
+            if (LargeMultiLineContent)
             {
                 QueueDelegate(InitializeVerticalLineOffsetValue);
             }
-            else if ((_controlWrapper.Wrap == false) && (_largeMultiLineContent == false))
+            else if ((_controlWrapper.Wrap == false) && (LargeMultiLineContent == false))
             {
                 KeyboardInput.TypeString("^{HOME}");
                 QueueDelegate(InitializeHorizontalLineOffsetValue);
@@ -1482,7 +1482,7 @@ namespace Test.Uis.TextEditing
             _finalImage = BitmapCapture.CreateBitmapFromElement(_element);
 
             _finalNumber = _controlWrapper.GetIndexOfFirstStringInWindow(_YvalForFirstString, out _YvalForFirstString);
-            if (_largeMultiLineContent)
+            if (LargeMultiLineContent)
             {
                 Verifier.Verify(ComparisonOperationUtils.AreBitmapsEqual(_initialImage, _finalImage, out _differenceImage) == false, "Images are same. They should be diff because of 2 LineDown calls", false);
                 Verifier.Verify((int)(((TextBoxBase)_element).VerticalOffset) == (_verticalLineOffset), "Vertical Offset is NOT == the number of LineDown invocations Expected [" +
@@ -1550,7 +1550,7 @@ namespace Test.Uis.TextEditing
             //Line moves down from the top. So we need to find the first string. so use default Y value
             _finalImage = BitmapCapture.CreateBitmapFromElement(_element);
             _finalNumber = _controlWrapper.GetIndexOfFirstStringInWindow(0, out _YvalForFirstString);
-            if (_largeMultiLineContent)
+            if (LargeMultiLineContent)
             {
                 Verifier.Verify(ComparisonOperationUtils.AreBitmapsEqual(_initialImage, _finalImage, out _differenceImage) == false, "Images are same. They should be diff because of 2 LineUp calls", false);
 
@@ -1760,11 +1760,11 @@ namespace Test.Uis.TextEditing
 
         #region private data.
 
-        private TextEditableType _editableType = null;
+        internal TextEditableType EditableType = null;
         private UIElementWrapper _controlWrapper;
         private bool _AcceptsReturn = false;
-        private bool _largeMultiLineContent = false;
-        private bool _wrapText = false;
+        internal bool LargeMultiLineContent = false;
+        internal bool WrapText = false;
         private bool _scrollVisible = true;
         private double _verticalOffset;
         private Bitmap _initialImage;
@@ -1772,7 +1772,7 @@ namespace Test.Uis.TextEditing
         private Bitmap _differenceImage;
 
         private double _YvalForFirstString;
-        private FunctionName _FunctionSwitch = 0;
+        internal FunctionName _FunctionSwitch = 0;
 
         private int _initialNumber;
         private int _finalNumber;
@@ -2119,7 +2119,7 @@ namespace Test.Uis.TextEditing
         protected override bool DoReadCombination(Hashtable values)
         {
             bool result = base.DoReadCombination(values);
-            if (_editableType == TextEditableType.GetByName("PasswordBox"))
+            if (EditableType == TextEditableType.GetByName("PasswordBox"))
                 return false;
             return true;
         }
@@ -2127,9 +2127,9 @@ namespace Test.Uis.TextEditing
         /// <summary>initialization of the run</summary>
         protected override void DoRunCombination()
         {
-            _element = _editableType.CreateInstance();
+            _element = EditableType.CreateInstance();
 
-            if ((_element is PasswordBox) || ((_element is RichTextBox) && (_wrapText == false)))
+            if ((_element is PasswordBox) || ((_element is RichTextBox) && (WrapText == false)))
             {
                 NextCombination();
             }
@@ -2148,10 +2148,10 @@ namespace Test.Uis.TextEditing
                 ((TextBoxBase)_element).FontFamily = new System.Windows.Media.FontFamily("Tahoma");
                 ((TextBoxBase)_element).FontSize = 11;
 
-                _controlWrapper.Wrap = _wrapText ? true : false;
+                _controlWrapper.Wrap = WrapText ? true : false;
                 ((TextBoxBase)_element).AcceptsReturn = _AcceptsReturn ? true : false;
 
-                if (_largeMultiLineContent)
+                if (LargeMultiLineContent)
                 {
                     string str = "";
                     for (int i = 0; i < 40; i++)
@@ -2160,7 +2160,7 @@ namespace Test.Uis.TextEditing
                     }
                     _controlWrapper.Text = str;
                 }
-                else if (_largeMultiLineContent == false)
+                else if (LargeMultiLineContent == false)
                 {
                     _controlWrapper.Text = "0>Sample data :)Sample data :)S a m p l e data";
                 }
@@ -2190,11 +2190,11 @@ namespace Test.Uis.TextEditing
             _currLine = 0;
             _iterCount = 0;
 
-            if (_largeMultiLineContent)
+            if (LargeMultiLineContent)
             {
                 QueueDelegate(InitializeVerticalPageOffsetValue);
             }
-            else if ((_controlWrapper.Wrap == false) && (_largeMultiLineContent == false))
+            else if ((_controlWrapper.Wrap == false) && (LargeMultiLineContent == false))
             {
                 QueueDelegate(InitializeHorizontalPageOffsetValue);
             }
@@ -2218,7 +2218,7 @@ namespace Test.Uis.TextEditing
                 case PageFunctionName.PageDownInterestingCase:
                     {
                         InitializeElement();
-                        _largeMultiLineContent = true;
+                        LargeMultiLineContent = true;
                         //done because offsets maynot be initialised if initial combination is not multiline
                         if (_iterCount++ == 0)
                         {
@@ -2242,7 +2242,7 @@ namespace Test.Uis.TextEditing
                 case PageFunctionName.PageUpInterestingCase:
                     {
                         InitializeElement();
-                        _largeMultiLineContent = true;
+                        LargeMultiLineContent = true;
                         //done because offsets maynot be initialised if initial combination is not multiline
                         MouseInput.MouseClick(_element);
                         if (_iterCount++ == 0)
@@ -2356,7 +2356,7 @@ namespace Test.Uis.TextEditing
             //used a value of 20 for the y offset so that the snap doesnt occur to the prev element 
             _currLine = _controlWrapper.GetIndexOfFirstStringInWindow(20, out  _YvalForFirstString);
 
-            if (_largeMultiLineContent)
+            if (LargeMultiLineContent)
             {
                 ComparisonCriteria _criteria = new ComparisonCriteria();
                 _criteria.MaxColorDistance = 0.01f;
@@ -2446,7 +2446,7 @@ namespace Test.Uis.TextEditing
             _finalOffset = (int)((TextBoxBase)_element).VerticalOffset;
             _currLine = _controlWrapper.GetIndexOfFirstStringInWindow(0, out _YvalForFirstString);
 
-            if (_largeMultiLineContent)
+            if (LargeMultiLineContent)
             {
                 Verifier.Verify(ComparisonOperationUtils.AreBitmapsEqual(_initialImage, _finalImage, out _differenceImage) == false, "Images are same. They should be diff because of 2 PageUp calls", false);
                 if (_FunctionSwitch == PageFunctionName.PageUpInterestingCase)
@@ -2619,7 +2619,7 @@ namespace Test.Uis.TextEditing
 
             if (_controlWrapper.Wrap == false)
             {
-                if (_largeMultiLineContent)
+                if (LargeMultiLineContent)
                 {
                     //the find GetIndexOfLastStringInWindow function searches for last visible character
                     //hence the count is 39 even though there are 40 lines. last line being \r\n
@@ -2639,7 +2639,7 @@ namespace Test.Uis.TextEditing
             }
             else if (_controlWrapper.Wrap == true)
             {
-                if (_largeMultiLineContent == true)
+                if (LargeMultiLineContent == true)
                 {
                     Verifier.Verify(((TextBoxBase)_element).VerticalOffset > (int)(_extentHeight / 2), "Cursor not at the end", false);
                 }
@@ -2686,11 +2686,11 @@ namespace Test.Uis.TextEditing
 
         #region private data.
 
-        private TextEditableType _editableType = null;
+        internal TextEditableType EditableType = null;
         private UIElementWrapper _controlWrapper;
         private bool _AcceptsReturn = false;
-        private bool _largeMultiLineContent;
-        private bool _wrapText = false;
+        internal bool LargeMultiLineContent;
+        internal bool WrapText = false;
         private bool _scrollVisible = true;
         private Bitmap _initialImage;
         private Bitmap _finalImage;
@@ -2700,7 +2700,7 @@ namespace Test.Uis.TextEditing
         private int _currLine;
         private int _prevLastLine;
 
-        private PageFunctionName _FunctionSwitch = 0;
+        internal PageFunctionName _FunctionSwitch = 0;
 
         private int _initialOffset;
         private int _finalOffset;

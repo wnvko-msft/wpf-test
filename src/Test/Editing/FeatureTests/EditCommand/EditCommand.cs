@@ -102,7 +102,7 @@ namespace DataTransfer
         /// <summary>Runs a combination for the test case.</summary>
         protected override void DoRunCombination()
         {
-            TestElement = _editableType.CreateInstance();
+            TestElement = EditableType.CreateInstance();
             _wrapper = new UIElementWrapper(TestElement);
             ((TextBoxBase)_wrapper.Element).Height = 100;
             _pasteString = "Hello World";
@@ -478,7 +478,7 @@ namespace DataTransfer
         #region Private fields.
 
         private UIElementWrapper _wrapper;
-        private TextEditableType _editableType = null;
+        internal TextEditableType EditableType = null;
         private string _expectedSelection;
         private TextRange _textRange;
         private string _dataContent;

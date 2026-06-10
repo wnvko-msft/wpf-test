@@ -60,7 +60,7 @@ namespace Test.Uis.TextEditing
         protected override void DoRunCombination()
         {
             // Create an instance to test.
-            FrameworkElement element = _editableType.CreateInstance();
+            FrameworkElement element = EditableType.CreateInstance();
             _wrapper = new UIElementWrapper(element);
 
             // Create an InkCanvas around the element.
@@ -68,7 +68,7 @@ namespace Test.Uis.TextEditing
             _canvas.Width = 200;
             _canvas.Height = 200;
             _canvas.Children.Add(element);
-            _canvas.EditingMode = _editingMode;
+            _canvas.EditingMode = EditingMode;
             TestElement = _canvas;
 
             QueueDelegate(TestInteraction);
@@ -91,7 +91,7 @@ namespace Test.Uis.TextEditing
         {
             Log("Element content: [" + _wrapper.Text + "]");
             Log("Element content length: " + _wrapper.Text.Length);
-            if (_editingMode == InkCanvasEditingMode.None)
+            if (EditingMode == InkCanvasEditingMode.None)
             {
                 Verifier.Verify(_wrapper.Text.Length > 2,
                     "text was modified in None editing mode", true);
@@ -115,10 +115,10 @@ namespace Test.Uis.TextEditing
         private UIElementWrapper _wrapper = null;
 
         /// <summary>EditableType of control tested.</summary>
-        private TextEditableType _editableType = null;
+        internal TextEditableType EditableType = null;
 
         /// <summary>Editing mode for ink canvas.</summary>
-        private InkCanvasEditingMode _editingMode =0;
+        internal InkCanvasEditingMode EditingMode =0;
 
         #endregion Private fields.
     }
